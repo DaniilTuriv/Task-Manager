@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="assets/css/reset.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <script src="assets/js/main.js" defer></script>
+    <title>Task Manager</title>
+</head>
+<body>
+    <header>
+        <h1>Task Manager</h1>
+    </header>
+    <main>
+        <section class="task-manager">
+            <form class="task-manager-form">
+                <label for="task-input" class="task-manager-form__label">Add your task</label>
+                <input type="text" name="task" id="task-input" class="input task-manager-form__input" placeholder="Enter your task">
+                <button type="submit" class="button task-manager-form__button">Add Task</button>
+            </form>
+
+            <div class="task-stats">
+                <div class="task-stats__item">
+                    <svg class="icon-stats">
+                        <use href="assets/img/icons.svg#stats-icon"></use>
+                    </svg>
+                    <h2 class="task-stats__title">All tasks</h2>
+                    <span class="task-stats__number task-stats__number--all">0</span>
+                </div>
+                <div class="task-stats__item">
+                    <svg class="icon-stats icon-stats--completed">
+                        <use href="assets/img/icons.svg#stats-icon"></use>
+                    </svg>
+                    <h2 class="task-stats__title">Completed</h2>
+                    <span class="task-stats__number task-stats__number--completed">0</span>
+                </div>
+                <div class="task-stats__item">
+                    <svg class="icon-stats icon-stats--active">
+                        <use href="assets/img/icons.svg#stats-icon"></use>
+                    </svg>
+                    <h2 class="task-stats__title">Active</h2>
+                    <span class="task-stats__number task-stats__number--active">0</span>
+                </div>
+            </div>
+
+            <div class="task-filters">
+                <button type="button" class="button task-filters__button task-filters__button--all">All</button>
+                <button type="button" class="button task-filters__button task-filters__button--completed">Completed</button>
+                <button type="button" class="button task-filters__button task-filters__button--active">Active</button>
+            </div>
+
+            <ul class="task-list">
+                <!-- <li class="task-list-item">
+                    <input type="checkbox" class="task-list-item__checkbox">
+                    <span class="task-list-item__title">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Vel, consequuntur.</span>
+                    <div class="task-list-item__actions">
+                        <button type="button" class="button task-list-item__button task-list-item__button--edit">Edit</button>
+                        <button type="button" class="button task-list-item__button task-list-item__button--delete">Delete</button>
+                    </div>
+                </li> -->
+            </ul>
+
+            <div class="task-list-empty">
+                <svg class="task-list-empty__icon">
+                    <use href="assets/img/icons.svg#list-icon"></use>
+                </svg>
+                <p class="task-list-empty__description">No tasks yet. Add your first task!</p>
+            </div>
+
+            <dialog class="task-edit-modal">
+                <form class="task-edit-modal__form">
+                    <h3 class="task-edit-modal__title">Edit task</h3>
+                    <label for="edit-modal-input">Change your task</label>
+                    <input type="text" class="input task-edit-modal__input" id="edit-modal-input" name="editedTask" placeholder="Edit your task">
+                    <div class="task-edit-modal__actions">
+                        <button type="submit" class="button task-edit-modal__button task-edit-modal__button--save">Save</button>
+                        <button type="button" class="button task-edit-modal__button task-edit-modal__button--cancel" id="cancelButton">Cancel</button>
+                    </div>
+                </form>
+            </dialog>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 Task Manager. Все права защищены.</p>
+    </footer>
+</body>
+</html>

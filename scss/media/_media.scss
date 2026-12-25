@@ -1,0 +1,27 @@
+@media (max-width: 600px) {
+    .button {
+        font-size: 16px;
+    }
+
+    .task-stats {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .task-filters {
+        gap: 24px;
+    }
+
+    .task-list-item {
+        flex-wrap: wrap;
+
+        &__checkbox {
+            align-self: flex-start;
+        }
+
+        &__title {
+            margin-bottom: 10px;
+        }
+    }
+}

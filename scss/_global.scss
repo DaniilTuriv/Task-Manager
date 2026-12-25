@@ -1,0 +1,248 @@
+@use 'variables';
+@use 'mixins';
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: variables.$primary-color;
+    background-color: #F1F5F9;
+}
+
+header,
+footer {
+    @include mixins.flex-center(row, center, center);
+    padding: 18px;
+    background-color: variables.$primary-color;
+    color: variables.$secondary-color;
+}
+
+main {
+    flex: 1;
+    max-width: 1000px;
+    width: 90%;
+    margin: 20px auto;
+}
+
+footer {
+    padding: 12px;
+}
+
+.input {
+    width: 100%;
+    border: 1px solid variables.$primary-color;
+    border-radius: 6px;
+    padding: 6px;
+    font-size: 16px;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 8px rgba(59, 130, 246, 0.35);
+        border-color: variables.$accent-color;
+    }
+}
+
+.button {
+    background-color: variables.$btn-primary-bg;
+    border: none;
+    border-radius: 6px;
+    color: variables.$secondary-color;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 8px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+
+    &:hover {
+        background-color: variables.$btn-primary-hover;
+    }
+
+    &:active {
+        transform: scale(0.98);
+    }
+}
+
+.task-manager {
+    background-color: variables.$secondary-color;
+    padding: 16px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+
+    &-form {
+        @include mixins.flex-center(column, flex-start, normal);
+        width: 100%;
+        gap: 6px;
+    }
+}
+
+.task-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+
+    &__item {
+        @include mixins.flex-center(row, flex-start, center);
+    }
+
+    &__number {
+        font-size: 24px;
+        line-height: 1;
+        margin-left: 8px;
+    } 
+}
+
+.icon-stats {
+    width: 24px;
+    height: 24px;
+
+    &--completed {
+        color: variables.$success-color;
+    }
+
+    &--active {
+        color: variables.$accent-color;
+    }
+}
+
+.task-filters {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 48px;
+
+    &__button--completed {
+        background-color: variables.$success-color;
+
+        &:hover {
+            background-color: variables.$success-color-hover;
+        }
+    }
+
+    &__button--active {
+        background-color: variables.$accent-color;
+
+        &:hover {
+            background-color: variables.$accent-color-hover;
+        }
+    }
+}
+
+.task-list {
+    @include mixins.flex-center(column, flex-start, flex-start);
+    gap: 10px;
+
+    &-item {
+        @include mixins.flex-center(row, flex-start, center);
+        width: 100%;
+        background-color: #F8FAFC;
+        border: 1px solid variables.$primary-color;
+        border-radius: 8px;
+        padding: 8px;
+
+        &__checkbox {
+            accent-color: variables.$accent-color;
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        &__title {
+            min-width: 150px;
+            overflow-wrap: anywhere;
+            flex: 1;
+            font-size: 20px;
+            margin-left: 8px;
+            transition: color 0.3s ease;
+
+            &--status {
+                color: #64748B;
+                text-decoration: line-through;
+            }
+        }
+
+        &__actions {
+            margin-left: 12px;
+            display: flex;
+            gap: 8px;
+        }
+
+        &__button--edit {
+            background-color: variables.$accent-color;
+
+            &:hover {
+                background-color: variables.$accent-color-hover;
+            }
+        }
+
+        &__button--delete {
+            background-color: variables.$danger-color;
+
+            &:hover {
+                background-color: variables.$danger-color-hover;
+            }
+        }
+    }
+
+    &-empty {
+        color: #64748B;
+        text-align: center;
+        padding: 18px;
+        border: 1px dashed variables.$primary-color;
+
+        &__icon {
+            width: 48px;
+            height: 48px;
+        }
+    }
+}
+
+.task-edit-modal {
+    background-color: variables.$secondary-color;
+    border-radius: 8px;
+    max-width: 280px;
+    width: 100%;
+    margin: auto;
+    border: none;
+
+    &::backdrop {
+        background-color: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(8px);
+    }
+
+    &__form {
+        padding: 16px;
+        @include mixins.flex-center(column, flex-start, flex-start);
+        gap: 8px;
+    }
+
+    &__title {
+        font-size: 20px;
+        align-self: center;
+    }
+
+    &__actions {
+        display: flex;
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    &__button--save {
+        background-color: variables.$accent-color;
+
+        &:hover {
+            background-color: variables.$accent-color-hover;
+        }
+    }
+
+    &__button--cancel {
+        background-color: variables.$danger-color;
+
+        &:hover {
+            background-color: variables.$danger-color-hover;
+        }
+    }
+}
