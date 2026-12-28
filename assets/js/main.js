@@ -21,10 +21,7 @@ let currentFilter = 'all'
 
 let editingTaskId = null
 
-const tasks = []
-
-const taskStatsNumberAll = document.querySelector('.task-stats__number--all')
-taskStatsNumberAll.textContent = tasks.length
+const tasks = JSON.parse(localStorage.getItem('tasks')) || []
 
 const cancelBtn = document.querySelector('#cancelButton')
 cancelBtn.addEventListener('click', () => {
@@ -40,6 +37,7 @@ taskEditModalForm.addEventListener('submit', (e) => {
     if(newTitle !== "") {
         result.title = newTitle
     }
+    localStorage.setItem('tasks', JSON.stringify(tasks))
     renderTasks()
     modal.close()
     editingTaskId = null
@@ -55,6 +53,7 @@ form.addEventListener('submit', (e) => {
             completed: false
         }
         tasks.push(newTask)
+        localStorage.setItem('tasks', JSON.stringify(tasks))
         renderTasks()
         form.reset()
     }
@@ -63,6 +62,7 @@ form.addEventListener('submit', (e) => {
 const deleteTask = (id) => {
     const newTasks = tasks.filter((task) => task.id !== id)
     tasks.splice(0, tasks.length, ...newTasks)
+    localStorage.setItem('tasks', JSON.stringify(tasks))
     renderTasks()
 }
 
@@ -107,6 +107,7 @@ const renderTasks = () => {
         taskListCheckbox.checked = task.completed
         taskListCheckbox.addEventListener('change', () => {
             task.completed = taskListCheckbox.checked
+            localStorage.setItem('tasks', JSON.stringify(tasks))
             renderTasks()
         })
 
@@ -138,3 +139,5 @@ const renderTasks = () => {
         taskListActions.append(taskListButtonEdit, taskListButtonDelete)
     })
 }
+
+renderTasks()
